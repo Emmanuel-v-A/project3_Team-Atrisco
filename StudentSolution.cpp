@@ -13,22 +13,38 @@ void solveProblems(WaterManager& manager)
     {
         int step = manager.getStepCount();
 
-        if (step < 15) 
-        {
-            // close check gate to allow pressure
-            ctrl->setOpening("CHK-1", 0.35);
-
-            // Open the resident turnouts 
-            ctrl->setOpening("TO-1A", 0.55);
-            ctrl->setOpening("TO-1B", 0.50);
-            ctrl->setOpening("TO-1C", 0.45);
-
-            // Keep downstream turnouts closed while pressure builds 
-            ctrl->closeGate("TO-2A");
-            ctrl->closeGate("TO-2B");
-            ctrl->closeGate("TO-3A");
-            ctrl->setOpening("CHK-2", 0.50);
+        if(step < 17 )
+	{
+	    ctrl->setOpening("CHK-1", 0.8);
+            ctrl->setOpening("TO-1A", 0.6);
+            ctrl->setOpening("TO-1B", 0.6);
+            ctrl->setOpening("TO-1C", 0.6);
         }
+
+        else if(step < 27)
+        {
+            ctrl->setOpening("CHK-2", 0.5);
+	    ctrl->setOpening("CHK-1", 1.0);
+            ctrl->setOpening("TO-1A", 0.45);
+            ctrl->setOpening("TO-1B", 0.45);
+            ctrl->setOpening("TO-1C", 0.45);
+            ctrl->setOpening("TO-2A", 0.75);
+            ctrl->setOpening("TO-2B", 0.75);
+            ctrl->setOpening("TO-3A", 0.75);
+
+        }
+        else
+        {
+            ctrl->setOpening("CHK-2", 0.8);
+            ctrl->setOpening("CHK-1", 1.0);
+
+            ctrl->setOpening("TO-3A", 1.0);
+            ctrl->setOpening("TO-2A", 0.4);
+            ctrl->setOpening("TO-2B", 0.4);
+        }
+
+
+	
 
 		//maybe print each step
         std::cout<<"Step: " <<step <<std::endl;
